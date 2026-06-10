@@ -14,12 +14,12 @@ st.set_page_config(
 # CSS untuk latar putih pada elemen tabel, gambar, grafik, dan border radius
 st.markdown("""
 <style>
-    /* Background utama - hitam kebiruan dengan semburat oranye */
+    /* Background utama*/
     .stApp {
         background: linear-gradient(135deg, #0b0b1a 0%, #1a1a3e 50%, #2d1b2e 100%);
     }
 
-    /* ========== SIDEBAR (Navigasi) dengan aksen oranye ========== */
+    /* ========== SIDEBAR (Navigasi) ========== */
     @media (min-width: 768px) {
         section[data-testid="stSidebar"] {
             left: auto !important;
@@ -85,20 +85,20 @@ st.markdown("""
         color: #FF8C42 !important;
     }
 
-    /* ========== JUDUL UTAMA (tanpa outline lengkung, warna putih) ========== */
+    /* ========== JUDUL UTAMA ========== */
     .main-title {
         font-size: 2.5rem;
         font-weight: 800;
-        color: #FFFFFF;  /* putih bersih */
+        color: #FFFFFF;
         text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         margin-bottom: 0.5rem;
     }
     .subtitle {
-        color: #FF8C42;  /* oranye terang untuk subjudul */
+        color: #FF8C42; 
         margin-bottom: 2rem;
     }
 
-    /* ========== METRIC CARDS (tanpa border-radius, latar putih transparan) ========== */
+    /* ========== METRIC CARDS ========== */
     .metric-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -108,7 +108,7 @@ st.markdown("""
     .metric-card {
         background: rgba(255,255,255,0.85);
         backdrop-filter: blur(4px);
-        border-radius: 0px;      /* TIDAK MELENGKUNG */
+        border-radius: 0px;
         padding: 1.2rem;
         box-shadow: 0 8px 20px rgba(0,0,0,0.05);
         transition: transform 0.2s;
@@ -134,7 +134,7 @@ st.markdown("""
         color: #718096;
     }
 
-    /* ========== WHITE CARD (container putih untuk gambar/tabel) ========== */
+    /* ========== WHITE CARD ========== */
     .white-card {
         background: linear-gradient(135deg, #FFF8E7 0%, #FFEFD6 50%, #FFE4C4 100%);
         border-radius: 0px;
@@ -216,7 +216,7 @@ if menu == "Beranda":
     st.markdown('<div class="main-title">Analisis Sentimen Politik Uang</div>', unsafe_allow_html=True)
     st.markdown('<div class="subtitle">Perbandingan SVM vs Naïve Bayes</div>', unsafe_allow_html=True)
 
-    # Grid metrik (sudah putih)
+    # Grid metrik
     st.markdown(f"""
     <div class="metric-grid">
         {add_metric_card("Pro Money Politics",  f"{pro_pct:.1f}%")}
@@ -227,7 +227,6 @@ if menu == "Beranda":
     col_left, col_right = st.columns(2)
     with col_left:
         st.subheader("Distribusi Sentimen")
-        # Bungkus gambar dengan div white-card
         st.markdown('<div class="white-card">', unsafe_allow_html=True)
         st.image(pie_img, use_column_width=True)
         st.markdown('</div>', unsafe_allow_html=True)
@@ -238,7 +237,6 @@ if menu == "Beranda":
             'SVM (%)': [svm_metrics['Akurasi'], svm_metrics['Precision'], svm_metrics['Recall'], svm_metrics['F1']*100],
             'Naïve Bayes (%)': [nb_metrics['Akurasi'], nb_metrics['Precision'], nb_metrics['Recall'], nb_metrics['F1']*100]
         })
-        # Plotly dengan background putih
         st.markdown('<div class="white-card">', unsafe_allow_html=True)
         fig_bar = px.bar(metrics_compare.melt(id_vars='Metrik', var_name='Model', value_name='Nilai'),
                          x='Metrik', y='Nilai', color='Model', barmode='group',
@@ -249,7 +247,6 @@ if menu == "Beranda":
 
 
     with st.expander("Lihat Sampel Data"):
-        # Tabel dengan background putih dan border radius
         st.markdown('<div class="white-card">', unsafe_allow_html=True)
         st.dataframe(df[['clean_text','label']].head(10).rename(columns={'clean_text':'Teks', 'label':'Label (0=Pro,1=Anti)'}), use_container_width=True)
         st.markdown('</div>', unsafe_allow_html=True)
@@ -281,18 +278,18 @@ else:
     col_desc, col_info = st.columns([2,1])
     with col_desc:
         st.markdown("""
-        **Dashboard ini** menyajikan perbandingan **SVM** dan **Naïve Bayes** untuk analisis sentimen politik uang pada Pemilu 2024.
+        Dashboard ini menyajikan perbandingan SVM dan Naïve Bayes untuk analisis sentimen politik uang pada Pemilu 2024.
 
-        **Sumber Data:**
+        Sumber Data:
         - 1.280 tweet (X) kata kunci "politik uang" (Jan 2023 - Mei 2025).
         - Preprocessing & pelabelan manual (Cohen's Kappa = 0.9493).
         - 384 tweet digunakan, 64.3% Pro, 35.7% Anti.
 
-        **Metode:**
+        Metode:
         - TF-IDF, SMOTE, hyperparameter tuning (GridSearchCV), 10-fold CV.
         - Evaluasi: confusion matrix, ROC-AUC, paired t-test, bootstrap CI.
 
-        **Hasil Utama:**
+        Hasil Utama:
         - Naïve Bayes (α=0.1): Akurasi 79.31%, Recall 70.73%, F1 0.7073.
         - SVM (C=1, RBF): Akurasi 77.59%, Precision 85.71%, Recall 43.90%, F1 0.5806.
         - Perbedaan tidak signifikan (p=0.8326), NB lebih stabil (Bootstrap CI lebih sempit).
