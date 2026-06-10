@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import os
 from PIL import Image
 import plotly.express as px
 import plotly.graph_objects as go
@@ -171,10 +172,19 @@ st.markdown("""
 # Load data dan gambar
 @st.cache_resource
 def load_data_and_images():
-    df = pd.read_csv("dataset_preprocessed.csv")
-    conf_img = Image.open("confusion_matrix.png")
-    roc_img = Image.open("roc_curve_final.png")
-    pie_img = Image.open("label_pie_chart.png")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    
+    # Path ke setiap file
+    csv_path = os.path.join(base_dir, "dataset_preprocessed.csv")
+    conf_path = os.path.join(base_dir, "confusion_matrix.png")
+    roc_path = os.path.join(base_dir, "roc_curve_final.png")
+    pie_path = os.path.join(base_dir, "label_pie_chart.png")
+    
+    # Load file
+    df = pd.read_csv(csv_path)
+    conf_img = Image.open(conf_path)
+    roc_img = Image.open(roc_path)
+    pie_img = Image.open(pie_path)
     return df, conf_img, roc_img, pie_img
 
 df, conf_img, roc_img, pie_img = load_data_and_images()
